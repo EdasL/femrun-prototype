@@ -2241,3 +2241,25 @@ p { font-size: 16px; color: var(--text-secondary); line-height: 1.5; }
   margin-top: 2px;
 }
 
+
+
+/* Squad going avatars */
+.squad-going {
+  display: flex;
+  align-items: center;
+}
+
+.squad-going-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--card);
+  overflow: hidden;
+}
+
+.squad-going-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+

@@ -1258,8 +1258,37 @@ function TeamScreen() {
 
       {tab === 'squad' ? (
         <div className="flex flex-col gap-16">
+          {/* Live/Upcoming Team Event */}
+          <div className="card stagger-1" style={{ background: 'linear-gradient(135deg, var(--surface) 0%, var(--card) 100%)', border: '1px solid var(--accent-medium)' }}>
+            <div className="flex items-center gap-8 mb-8">
+              <span className="live-badge">
+                <span className="live-dot" />
+                UPCOMING
+              </span>
+              <span className="text-footnote" style={{ fontWeight: 600 }}>Saturday 7:00 AM</span>
+            </div>
+            <div style={{ fontSize: 17, fontWeight: 650, color: 'var(--text)' }}>Team Run — 2km Together</div>
+            <div className="text-footnote mt-6">Run at the same time as your squad. Share your progress live.</div>
+            
+            <div className="flex items-center gap-8 mt-12">
+              <div className="squad-going">
+                {SQUAD_MEMBERS.slice(0, 3).map((m, i) => (
+                  <div key={m.id} className="squad-going-avatar" style={{ marginLeft: i > 0 ? -8 : 0 }}>
+                    <img src={img(m.img, 48)} alt={m.name} />
+                  </div>
+                ))}
+              </div>
+              <div className="text-footnote">4 of 5 squad members going</div>
+            </div>
+
+            <div className="flex gap-10 mt-16">
+              <button className="btn btn-primary" style={{ flex: 1 }}>I'm in</button>
+              <button className="btn btn-secondary" style={{ flex: 1 }}>Maybe</button>
+            </div>
+          </div>
+
           {/* Squad card */}
-          <div className="card stagger-1">
+          <div className="card stagger-2">
             <div className="flex items-center justify-between mb-12">
               <div style={{ fontSize: 14, fontWeight: 650, color: 'var(--text)' }}>Your Squad</div>
               <div className="text-footnote">5 women · Week 2</div>
@@ -1289,7 +1318,7 @@ function TeamScreen() {
           </div>
 
           {/* Squad chat preview */}
-          <div className="card stagger-2" onClick={() => navigate('/chat')} style={{ cursor: 'pointer' }}>
+          <div className="card stagger-3" onClick={() => navigate('/chat')} style={{ cursor: 'pointer' }}>
             <div className="flex items-center justify-between mb-12">
               <div style={{ fontSize: 14, fontWeight: 650, color: 'var(--text)' }}>Squad Chat</div>
               <div className="unread-badge">3 new</div>
@@ -1316,7 +1345,7 @@ function TeamScreen() {
           </div>
 
           {/* Invite friends */}
-          <div className="card stagger-3" style={{ background: 'var(--accent-soft)', border: '1px solid var(--accent-medium)' }}>
+          <div className="card stagger-4" style={{ background: 'var(--accent-soft)', border: '1px solid var(--accent-medium)' }}>
             <div className="flex items-center gap-12">
               <div style={{ fontSize: 28 }}>👋</div>
               <div className="flex-1">
@@ -1328,7 +1357,7 @@ function TeamScreen() {
           </div>
 
           {/* Coach message */}
-          <div className="coach-card stagger-4">
+          <div className="coach-card stagger-5">
             <div className="flex items-center gap-10 mb-8">
               <div className="avatar avatar-sm avatar-ring">
                 <img src={img(IMG.erin, 64)} alt="Coach Erin" />
