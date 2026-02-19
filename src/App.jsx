@@ -74,7 +74,7 @@ function WelcomeScreen() {
       <div className="onboarding-content">
         <h1 className="stagger-1">For women who<br/>want to run.</h1>
         <p className="mt-10 stagger-2">
-          Personalised plans, real coaching, and a community that adapts to your pace, your schedule, and your life.
+          A plan that adapts to your life. A team that keeps you going.
         </p>
 
         <div className="stagger-3 mt-20">
@@ -117,8 +117,8 @@ function HowItWorksScreen() {
     <div className="screen">
       <div style={{ height: 24 }} />
 
-      <h2 className="stagger-1">How Femrun works</h2>
-      <p className="mt-6 stagger-2">Three steps to a plan that fits your life.</p>
+      <h2 className="stagger-1">How it works</h2>
+      <p className="mt-6 stagger-2">A plan that adapts to you. A team that keeps you going.</p>
 
       <div className="flex flex-col gap-24 mt-32">
         <div className="hiw-step stagger-2">
@@ -226,8 +226,8 @@ function GoalScreen() {
         <div style={{ width: 36 }} />
       </div>
 
-      <h2>What brings you here?</h2>
-      <p className="mt-6">Your coach will build a plan around this goal.</p>
+      <h2>What's your goal?</h2>
+      <p className="mt-6">Your plan will adapt to get you there.</p>
 
       <div className="flex flex-col gap-8 mt-24">
         {GOALS.map((g) => (
@@ -279,8 +279,8 @@ function ExperienceScreen() {
         <div style={{ width: 36 }} />
       </div>
 
-      <h2>Where are you right now?</h2>
-      <p className="mt-6">So your coach knows the right starting point.</p>
+      <h2>Where are you starting?</h2>
+      <p className="mt-6">We'll meet you where you are — no judgment.</p>
 
       <div className="flex flex-col gap-8 mt-24">
         {LEVELS.map((l) => (
@@ -328,7 +328,7 @@ function ScheduleScreen() {
       </div>
 
       <h2>What fits your life?</h2>
-      <p className="mt-6">Plans that adapt to your schedule, not the other way around.</p>
+      <p className="mt-6">Your plan adapts to you — not the other way around.</p>
 
       <div className="mt-32">
         <div style={{ fontSize: 15, fontWeight: 600, color: 'var(--text)', marginBottom: 12 }}>
@@ -395,8 +395,8 @@ function ChallengesScreen() {
         <div style={{ width: 36 }} />
       </div>
 
-      <h2>What's been hardest?</h2>
-      <p className="mt-6">Select all that apply — your coach will address these.</p>
+      <h2>What gets in the way?</h2>
+      <p className="mt-6">Your plan and team will help with these.</p>
 
       <div className="flex flex-col gap-8 mt-24">
         {CHALLENGES.map(c => (
@@ -512,9 +512,9 @@ function MatchScreen() {
 
       <div className="text-center stagger-1">
         <div style={{ fontSize: 24, marginBottom: 8 }}>✨</div>
-        <h2>We found your coach</h2>
+        <h2>We found your match</h2>
         <p className="text-callout" style={{ marginTop: 6 }}>
-          And a team that fits your schedule.
+          A coach who adapts to you. A team that has your back.
         </p>
       </div>
 
