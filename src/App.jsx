@@ -595,7 +595,7 @@ function TeamActivityScreen() {
 
       <div style={{ height: 24 }} />
 
-      <TabBar active="team" />
+      <TabBar active="community" />
     </div>
   )
 }
@@ -759,7 +759,7 @@ function PlanScreen() {
             <div style={{ fontSize: 16, fontWeight: 650, color: 'var(--text)' }}>Saturday Team Run</div>
             <div className="text-footnote mt-4">52 teammates going · No leaderboards</div>
           </div>
-          <button className="rsvp-btn" onClick={() => navigate('/team')}>See posts</button>
+          <button className="rsvp-btn" onClick={() => navigate('/community')}>See posts</button>
         </div>
       </div>
 
@@ -796,22 +796,22 @@ function TabBar({ active }) {
       )
     },
     {
-      id: 'run', label: 'Run', path: '/live',
+      id: 'anytime', label: 'Anytime', path: '/anytime',
       icon: (
         <svg viewBox="0 0 24 24">
-          <circle cx="12" cy="12" r="9" />
-          <path d="M12 7v5l3 3" />
+          <path d="M12 3v6" />
+          <path d="M12 15v6" />
+          <path d="M3 12h6" />
+          <path d="M15 12h6" />
+          <circle cx="12" cy="12" r="3" />
         </svg>
       )
     },
     {
-      id: 'team', label: 'Team', path: '/team',
+      id: 'community', label: 'Community', path: '/community',
       icon: (
         <svg viewBox="0 0 24 24">
-          <circle cx="9" cy="7" r="3.5" />
-          <path d="M2 21v-1a5 5 0 015-5h4a5 5 0 015 5v1" />
-          <circle cx="17.5" cy="8.5" r="2.5" />
-          <path d="M19.5 15a4 4 0 013 3.88V21" />
+          <path d="M21 11a8 8 0 01-8 8H7l-4 3V11a8 8 0 018-8h2a8 8 0 018 8z" />
         </svg>
       )
     },
@@ -829,6 +829,120 @@ function TabBar({ active }) {
           <span className="tab-label">{t.label}</span>
         </button>
       ))}
+    </div>
+  )
+}
+
+// ──────────────────────────────────────────────
+// Screen — Anytime (On-demand)
+// ──────────────────────────────────────────────
+
+function AnytimeScreen() {
+  const navigate = useNavigate()
+  return (
+    <div className="screen screen-padded-bottom">
+      <div className="flex items-center justify-between mb-12">
+        <div>
+          <div className="section-title">Anytime</div>
+          <div className="text-footnote mt-4">Short sessions you can do whenever you have time.</div>
+        </div>
+      </div>
+
+      <div className="card" style={{ background: 'var(--card)' }}>
+        <div style={{ fontSize: 16, fontWeight: 700, color: 'var(--text)' }}>10 min reset</div>
+        <div className="text-footnote mt-6">Breath + light mobility. Calm your nervous system.</div>
+        <button className="btn btn-primary mt-16" onClick={() => navigate('/walk')}>Start</button>
+      </div>
+
+      <div className="card mt-12" style={{ background: 'var(--card)' }}>
+        <div style={{ fontSize: 16, fontWeight: 700, color: 'var(--text)' }}>20 min yoga</div>
+        <div className="text-footnote mt-6">Hips + hamstrings. Runner-friendly.</div>
+        <button className="btn btn-secondary mt-16" onClick={() => navigate('/walk')}>Choose</button>
+      </div>
+
+      <div className="card mt-12" style={{ background: 'var(--card)' }}>
+        <div style={{ fontSize: 16, fontWeight: 700, color: 'var(--text)' }}>20 min strength</div>
+        <div className="text-footnote mt-6">Glutes + core. Minimal equipment.</div>
+        <button className="btn btn-secondary mt-16" onClick={() => navigate('/walk')}>Choose</button>
+      </div>
+
+      <TabBar active="anytime" />
+    </div>
+  )
+}
+
+// ──────────────────────────────────────────────
+// Screen — Community
+// ──────────────────────────────────────────────
+
+function CommunityScreen() {
+  const navigate = useNavigate()
+  return (
+    <div className="screen screen-padded-bottom">
+      <div className="flex items-center justify-between mb-12">
+        <div>
+          <div className="section-title">Community</div>
+          <div className="text-footnote mt-4">Support, not competition.</div>
+        </div>
+        <button className="rsvp-btn" onClick={() => navigate('/community/new') } style={{ borderColor: 'var(--border)' }}>
+          + Post
+        </button>
+      </div>
+
+      <div className="card" style={{ background: 'var(--card)' }}>
+        <div className="flex items-center gap-10">
+          <div className="avatar" style={{ background: 'var(--accent-soft)', color: 'var(--accent)' }}>A</div>
+          <div>
+            <div style={{ fontWeight: 650, color: 'var(--text)' }}>Ava</div>
+            <div className="text-footnote">New mom · Week 1</div>
+          </div>
+        </div>
+        <div className="text-callout mt-12">Did a 10 minute walk while the baby slept. Counting it. Feeling proud.</div>
+        <div className="reaction-row mt-12">
+          <button className="reaction">💚 42</button>
+          <button className="reaction">Reply</button>
+        </div>
+      </div>
+
+      <div className="card mt-12" style={{ background: 'var(--card)' }}>
+        <div className="flex items-center gap-10">
+          <div className="avatar" style={{ background: 'var(--primary-soft)', color: 'var(--primary)' }}>M</div>
+          <div>
+            <div style={{ fontWeight: 650, color: 'var(--text)' }}>Mia</div>
+            <div className="text-footnote">Office worker · Week 3</div>
+          </div>
+        </div>
+        <div className="text-callout mt-12">Missed yesterday. Did the short option today. No guilt.</div>
+        <div className="reaction-row mt-12">
+          <button className="reaction">💚 18</button>
+          <button className="reaction">Reply</button>
+        </div>
+      </div>
+
+      <div className="card mt-12" style={{ background: 'var(--card)' }}>
+        <div className="flex items-center gap-10">
+          <div className="avatar avatar-ring">S</div>
+          <div>
+            <div style={{ fontWeight: 650, color: 'var(--text)' }}>Coach Sarah</div>
+            <div className="text-footnote">Weekly note</div>
+          </div>
+        </div>
+        <div className="text-callout mt-12" style={{ fontStyle: 'italic' }}>
+          "If you miss a day, you didn't fail. Pick the smallest thing you can do today. That counts."
+        </div>
+        <div className="reaction-row mt-12">
+          <button className="reaction">💚 109</button>
+          <button className="reaction">Ask a question</button>
+        </div>
+      </div>
+
+      <div className="card mt-16" style={{ background: 'var(--card)' }}>
+        <div style={{ fontSize: 16, fontWeight: 700, color: 'var(--text)' }}>Small groups</div>
+        <div className="text-footnote mt-6">Join a squad of 5–8 women or invite friends. (Phase 1: async support)</div>
+        <button className="btn btn-secondary mt-16" disabled>Coming soon</button>
+      </div>
+
+      <TabBar active="community" />
     </div>
   )
 }
@@ -892,10 +1006,13 @@ function App() {
           <Route path="/" element={<WelcomeScreen />} />
           <Route path="/goal" element={<GoalScreen />} />
           <Route path="/team-select" element={<TeamSelectScreen />} />
+
           <Route path="/home" element={<HomeScreen />} />
           <Route path="/plan" element={<PlanScreen />} />
+          <Route path="/anytime" element={<AnytimeScreen />} />
+          <Route path="/community" element={<CommunityScreen />} />
+
           <Route path="/live" element={<LiveRunScreen />} />
-          <Route path="/team" element={<TeamActivityScreen />} />
           <Route path="/walk" element={<WalkScreen />} />
         </Routes>
       </Phone>
