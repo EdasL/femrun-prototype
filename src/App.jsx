@@ -46,6 +46,7 @@ function ChevronLeft() {
   )
 }
 
+
 function Phone({ children }) {
   return <div className="phone-frame">{children}</div>
 }
@@ -61,7 +62,7 @@ function WelcomeScreen() {
       <div className="onboarding-hero">
         <div className="onboarding-hero-img">
           <video
-            src="https://videos.pexels.com/video-files/2785531/2785531-uhd_1440_2560_25fps.mp4"
+            src="https://framerusercontent.com/assets/3H7u6tjp7idAzQAt2mYMhShZWU.mp4"
             autoPlay
             loop
             muted
@@ -415,7 +416,7 @@ function ChallengesScreen() {
 
       <div className="flex-1" />
 
-      <button className="btn btn-primary mt-24" disabled={selected.length === 0} onClick={() => navigate('/onboarding/connect')}>
+      <button className="btn btn-primary mt-24" disabled={selected.length === 0} onClick={() => navigate('/onboarding/loading')}>
         Continue
       </button>
     </div>
@@ -443,8 +444,8 @@ function ConnectScreen() {
   return (
     <div className="screen">
       <div className="nav-header">
-        <button className="back-btn" onClick={() => navigate(-1)}><ChevronLeft /></button>
         <div style={{ width: 36 }} />
+        <div style={{ fontSize: 15, fontWeight: 600, color: 'var(--text)' }}>One last step</div>
         <div style={{ width: 36 }} />
       </div>
 
@@ -477,8 +478,8 @@ function ConnectScreen() {
 
       <div className="flex-1" />
 
-      <button className="btn btn-primary mt-24" onClick={() => navigate('/onboarding/loading')}>
-        {connected.length > 0 ? 'Find my coach and team' : 'Skip for now'}
+      <button className="btn btn-primary mt-24" onClick={() => navigate('/home')}>
+        {connected.length > 0 ? 'Let\'s go!' : 'Skip for now'}
       </button>
       {connected.length === 0 && (
         <p className="text-footnote text-center mt-12" style={{ color: 'var(--text-tertiary)' }}>
@@ -605,7 +606,7 @@ function MatchScreen() {
       </div>
 
       <div className="card stagger-3" style={{ marginTop: 14, background: 'var(--surface)', border: 'none' }}>
-        <div style={{ fontSize: 14, fontWeight: 650, color: 'var(--text)' }}>Your team</div>
+        <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--text)' }}>Your team</div>
         <div className="text-callout" style={{ marginTop: 4 }}>
           First Mile
         </div>
@@ -615,33 +616,28 @@ function MatchScreen() {
       </div>
 
       <div className="card stagger-4" style={{ marginTop: 14 }}>
-        <div className="text-caption">Preview</div>
-        <div style={{ fontSize: 16, fontWeight: 650, color: 'var(--text)', marginTop: 4 }}>Recent posts</div>
-
-        <div className="mt-12" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-          <div className="mini-post">
-            <div className="mini-post-title">Ava</div>
-            <div className="mini-post-body">10 minute walk during baby nap. Counting it.</div>
-          </div>
-          <div className="mini-post">
-            <div className="mini-post-title">Mia</div>
-            <div className="mini-post-body">Missed yesterday. Did the short option today. No guilt.</div>
-          </div>
-          <div className="mini-post">
-            <div className="mini-post-title">Coach Erin</div>
-            <div className="mini-post-body" style={{ fontStyle: 'italic' }}>
-              "If you miss a day, you didn’t fail. Pick the smallest thing you can do today."
+        <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--text)', marginBottom: 14 }}>Your squad</div>
+        <div className="flex items-center gap-8 mb-14">
+          {[IMG.katie, IMG.brianna, IMG.megan].map((src, i) => (
+            <div key={i} className="avatar avatar-sm">
+              <img src={img(src, 64)} alt="" />
             </div>
-          </div>
+          ))}
+          <span className="text-footnote">+2 more starting with you</span>
+        </div>
+        <div style={{ padding: '10px 14px', background: 'var(--surface)', borderRadius: 'var(--radius-sm)' }}>
+          <p className="text-callout" style={{ fontStyle: 'italic' }}>
+            "If you miss a day, you didn’t fail. Pick the smallest thing you can do today." — Coach Erin
+          </p>
         </div>
       </div>
 
       <div className="flex-1" />
 
-      <button className="btn btn-primary stagger-5" onClick={() => navigate('/onboarding/paywall')}>
+      <button className="btn btn-primary stagger-4" onClick={() => navigate('/onboarding/paywall')}>
         Continue
       </button>
-      <button className="btn btn-ghost mt-8 stagger-6" onClick={() => navigate('/onboarding/goal')}>
+      <button className="btn btn-ghost mt-8" onClick={() => navigate('/onboarding/goal')}>
         Edit answers
       </button>
     </div>
@@ -677,7 +673,7 @@ function PaywallScreen() {
       </div>
 
       {/* Coach card (condensed) */}
-      <div className="card stagger-2" style={{ marginTop: 24 }}>
+      <div className="card stagger-1" style={{ marginTop: 24 }}>
         <div className="flex items-center gap-12">
           <div className="avatar avatar-ring">
             <img src={img(IMG.erin, 80)} alt="Erin Callahan" />
@@ -695,7 +691,7 @@ function PaywallScreen() {
       </div>
 
       {/* Actual plan preview with blur overlay */}
-      <div className="plan-preview stagger-3" style={{ marginTop: 28 }}>
+      <div className="plan-preview stagger-2" style={{ marginTop: 28 }}>
         <div className="plan-preview-content">
           {/* Header */}
           <div className="flex items-center justify-between" style={{ marginBottom: 16 }}>
@@ -742,8 +738,8 @@ function PaywallScreen() {
 
           {/* Selected day detail */}
           <div style={{ marginBottom: 12 }}>
-            <div className="text-caption">Selected</div>
-            <div style={{ fontSize: 17, fontWeight: 600, color: 'var(--text)' }}>Easy Run</div>
+            <div className="text-footnote">Selected</div>
+            <div style={{ fontSize: 16, fontWeight: 600, color: 'var(--text)' }}>Easy Run</div>
             <div className="text-footnote" style={{ marginTop: 2 }}>20 min · RPE 4</div>
           </div>
 
@@ -771,7 +767,7 @@ function PaywallScreen() {
 
       {/* Benefits */}
       <div className="paywall-section-title" style={{ marginTop: 28, marginBottom: 14 }}>What's included</div>
-      <div className="paywall-benefits stagger-4">
+      <div className="paywall-benefits stagger-3">
         {PAYWALL_BENEFITS.map((b, i) => (
           <div key={i} className="paywall-benefit">
             <div className="paywall-benefit-check">
@@ -785,7 +781,7 @@ function PaywallScreen() {
       </div>
 
       {/* Pricing + CTA grouped */}
-      <div className="paywall-price-card stagger-5" style={{ marginTop: 28 }}>
+      <div className="paywall-price-card stagger-3" style={{ marginTop: 28 }}>
         <div className="paywall-price-label">Try your first month</div>
         <div className="paywall-price-row">
           <span className="paywall-original">$40</span>
@@ -795,10 +791,10 @@ function PaywallScreen() {
         <div className="paywall-cancel">Cancel anytime · No commitment</div>
       </div>
 
-      <button className="btn btn-primary stagger-6" style={{ marginTop: 16 }} onClick={() => navigate('/home')}>
+      <button className="btn btn-primary stagger-3" style={{ marginTop: 16 }} onClick={() => navigate('/onboarding/connect')}>
         Start Your Plan — $29.99
       </button>
-      <button className="btn btn-ghost" style={{ marginTop: 6, fontSize: 13 }} onClick={() => navigate('/home')}>
+      <button className="btn btn-ghost" style={{ marginTop: 6, fontSize: 13 }} onClick={() => navigate('/onboarding/connect')}>
         Restore purchase
       </button>
     </div>
@@ -831,7 +827,154 @@ const SESSIONS = [
 
 function HomeScreen() {
   const navigate = useNavigate()
+  const [isNewUser] = useState(true) // Toggle for demo: true = Day 1, false = Week 2
 
+  if (isNewUser) {
+    return (
+      <div className="screen screen-padded-bottom">
+        {/* Header */}
+        <div className="flex items-center justify-between mb-20">
+          <div>
+            <div className="overline mb-4">FIRST MILE</div>
+            <div className="text-footnote">Week 1 of 8 · Day 1</div>
+          </div>
+          <div className="avatar" style={{ cursor: 'pointer' }} onClick={() => navigate('/profile')}>
+            <img src={img(IMG.taylor, 80)} alt="You" />
+          </div>
+        </div>
+
+        {/* Welcome hero */}
+        <div className="welcome-hero stagger-1">
+          <div className="welcome-hero-emoji">👋</div>
+          <h2 style={{ marginTop: 8 }}>Welcome, Sarah!</h2>
+          <p className="text-callout mt-6">
+            Your 8-week journey starts now. Let's keep it simple.
+          </p>
+        </div>
+
+        {/* Coach welcome message */}
+        <div className="coach-card mt-20 stagger-2">
+          <div className="flex items-center gap-10 mb-8">
+            <div className="avatar avatar-sm avatar-ring">
+              <img src={img(IMG.erin, 64)} alt="Erin" />
+            </div>
+            <span style={{ fontSize: 14, fontWeight: 600, color: 'var(--text)' }}>Coach Erin</span>
+            <span className="new-badge">New</span>
+          </div>
+          <p className="text-callout">
+            "Hey Sarah! I'm so excited you're here. This week is about one thing: showing up. Your first run is 15 minutes — that's it. Let's go."
+          </p>
+          <div className="audio-player">
+            <button className="play-btn">
+              <svg width="10" height="12" viewBox="0 0 12 14" fill="none">
+                <path d="M1 1.5v11l10-5.5L1 1.5z" fill="white"/>
+              </svg>
+            </button>
+            <WaveformBars played={0} total={24} />
+            <span className="audio-time">0:38</span>
+          </div>
+        </div>
+
+        {/* Primary action - First run */}
+        <div className="first-action-card mt-20 stagger-3" onClick={() => navigate('/workout/1')}>
+          <div className="first-action-header">
+            <div className="first-action-label">YOUR FIRST RUN</div>
+            <div className="first-action-badge">Start here</div>
+          </div>
+          <div className="first-action-title">Easy Run/Walk</div>
+          <div className="first-action-meta">15 min · Go at your own pace</div>
+          <p className="first-action-desc">
+            Run when you can, walk when you need. No pressure — just move for 15 minutes.
+          </p>
+          <button className="btn btn-primary mt-16">
+            Start Your First Run
+          </button>
+        </div>
+
+        {/* Meet your squad */}
+        <div className="card mt-20 stagger-4" onClick={() => navigate('/team')}>
+          <div className="flex items-center justify-between mb-12">
+            <div>
+              <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--text)' }}>Meet your squad</div>
+              <div className="text-footnote mt-2">5 women starting this week with you</div>
+            </div>
+            <svg width="7" height="12" viewBox="0 0 7 12" fill="none">
+              <path d="M1 1l5 5-5 5" stroke="var(--text-tertiary)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+          </div>
+          <div className="squad-preview">
+            {SQUAD_MEMBERS.slice(1).map((m) => (
+              <div key={m.id} className="squad-preview-member">
+                <div className="avatar avatar-sm">
+                  <img src={img(m.img, 64)} alt={m.name} />
+                </div>
+                <span className="squad-preview-name">{m.name}</span>
+              </div>
+            ))}
+          </div>
+          <div className="squad-intro-prompt mt-12">
+            <span style={{ fontSize: 14 }}>💬</span>
+            <span className="text-footnote">Say hi to your squad — they're waiting to meet you!</span>
+          </div>
+        </div>
+
+        {/* This week overview */}
+        <div className="section-label mt-24 mb-12">This Week</div>
+        <div className="card stagger-5" style={{ background: 'var(--surface)', border: 'none' }}>
+          <div className="flex items-center justify-between mb-12">
+            <div>
+              <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--text)' }}>Your focus</div>
+              <div className="text-callout mt-2">Just show up · 3 sessions</div>
+            </div>
+            <div className="mini-progress">
+              <div className="mini-progress-value">0/3</div>
+              <div className="mini-progress-label">done</div>
+            </div>
+          </div>
+          <div className="progress-track" style={{ height: 5 }}>
+            <div className="progress-fill" style={{ width: '0%' }} />
+          </div>
+        </div>
+
+        <div className="schedule-list mt-12 stagger-6">
+          <div className="schedule-item schedule-item-today" onClick={() => navigate('/workout/1')}>
+            <span className="schedule-day" style={{ color: 'var(--accent)' }}>Tue</span>
+            <div className="schedule-info">
+              <div className="flex items-center gap-8">
+                <div className="schedule-title">Easy Run/Walk</div>
+                <span className="today-badge">Now</span>
+              </div>
+              <div className="schedule-meta">15 min</div>
+            </div>
+            <svg width="7" height="12" viewBox="0 0 7 12" fill="none">
+              <path d="M1 1l5 5-5 5" stroke="var(--text-tertiary)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+          </div>
+
+          <div className="schedule-item">
+            <span className="schedule-day">Thu</span>
+            <div className="schedule-info">
+              <div className="schedule-title">Easy Run</div>
+              <div className="schedule-meta">15 min</div>
+            </div>
+          </div>
+
+          <div className="schedule-item">
+            <span className="schedule-day">Sat</span>
+            <div className="schedule-info">
+              <div className="schedule-title">Team Run</div>
+              <div className="schedule-meta">1km · 9:00 AM</div>
+            </div>
+            <span className="team-chip" style={{ fontSize: 10, padding: '2px 6px' }}>Team</span>
+          </div>
+        </div>
+
+        <TabBar active="home" />
+      </div>
+    )
+  }
+
+  // Returning user (Week 2+)
   return (
     <div className="screen screen-padded-bottom">
       <div className="flex items-center justify-between mb-24">
@@ -839,8 +982,10 @@ function HomeScreen() {
           <div className="overline mb-4">FIRST MILE</div>
           <div className="text-footnote">Week 2 of 8</div>
         </div>
-        <div className="avatar">
-          <img src={img(IMG.erin, 80)} alt="Coach" />
+        <div className="flex items-center gap-12">
+          <div className="avatar" style={{ cursor: 'pointer' }} onClick={() => navigate('/profile')}>
+            <img src={img(IMG.taylor, 80)} alt="You" />
+          </div>
         </div>
       </div>
 
@@ -864,6 +1009,18 @@ function HomeScreen() {
           <WaveformBars played={8} total={24} />
           <span className="audio-time">0:42</span>
         </div>
+      </div>
+
+      {/* Weekly check-in prompt */}
+      <div className="checkin-prompt mt-16 stagger-1" onClick={() => navigate('/checkin')}>
+        <span className="checkin-prompt-icon">📋</span>
+        <div className="checkin-prompt-text">
+          <div className="checkin-prompt-title">Week 1 complete! How did it go?</div>
+          <div className="checkin-prompt-desc">Tell your coach so she can adjust your plan.</div>
+        </div>
+        <svg width="7" height="12" viewBox="0 0 7 12" fill="none">
+          <path d="M1 1l5 5-5 5" stroke="var(--text-tertiary)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+        </svg>
       </div>
 
       {/* Compact team challenge */}
@@ -899,7 +1056,7 @@ function HomeScreen() {
           </div>
         </div>
 
-        <div className="schedule-item schedule-item-today" onClick={() => navigate('/live')}>
+        <div className="schedule-item schedule-item-today" onClick={() => navigate('/workout/2')}>
           <span className="schedule-day" style={{ color: 'var(--accent)' }}>Wed</span>
           <div className="schedule-info">
             <div className="flex items-center gap-8">
@@ -922,20 +1079,8 @@ function HomeScreen() {
         </div>
       </div>
 
-      {/* Weekly check-in prompt */}
-      <div className="checkin-prompt mt-16 stagger-3" onClick={() => navigate('/checkin')}>
-        <span className="checkin-prompt-icon">📋</span>
-        <div className="checkin-prompt-text">
-          <div className="checkin-prompt-title">Week 1 complete! How did it go?</div>
-          <div className="checkin-prompt-desc">Tell your coach so she can adjust your plan.</div>
-        </div>
-        <svg width="7" height="12" viewBox="0 0 7 12" fill="none">
-          <path d="M1 1l5 5-5 5" stroke="var(--text-tertiary)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
-        </svg>
-      </div>
-
       {/* Team Run card */}
-      <div className="live-card mt-16 stagger-4" onClick={() => navigate('/live')}>
+      <div className="live-card mt-20 stagger-3" onClick={() => navigate('/live')}>
         <div className="flex items-center gap-8 mb-8">
           <span className="live-badge"><span className="live-dot" /> LIVE</span>
           <span className="text-caption" style={{ fontWeight: 600 }}>Saturday 7:00 AM</span>
@@ -1019,15 +1164,11 @@ function HabitCalendar() {
         </div>
       </div>
 
-      <div className="habit-dow-row">
-        {['M','T','W','T','F','S','S'].map((d, i) => <div key={i} className="habit-dow">{d}</div>)}
-      </div>
-
       <div className="habit-grid">
         {HABIT_DAYS.map((d, i) => {
           if (!d.day) return <div key={i} />
           const cls = d.status === 'today' ? 'today-marker' : (d.status || '')
-          return <div key={i} className={`habit-day ${cls}`}>{d.day}</div>
+          return <div key={i} className={`habit-day ${cls}`} />
         })}
       </div>
 
@@ -1107,8 +1248,8 @@ function PlanScreen() {
           <div className="mt-20 stagger-3">
             <div className="flex items-center justify-between mb-8">
               <div>
-                <div className="text-caption">Selected</div>
-                <div style={{ fontSize: 17, fontWeight: 600, color: 'var(--text)' }}>{selected.title}</div>
+                <div className="text-footnote">Selected</div>
+                <div style={{ fontSize: 16, fontWeight: 600, color: 'var(--text)' }}>{selected.title}</div>
                 <div className="text-footnote mt-2">{selected.meta}</div>
               </div>
               {selected.status === 'today' && <span className="today-chip">Today</span>}
@@ -1135,11 +1276,11 @@ function PlanScreen() {
               <div className="streak-main">
                 <span className="streak-icon">🔥</span>
                 <div>
-                  <div className="streak-value">12</div>
-                  <div className="streak-unit">day streak</div>
+                  <div className="streak-value">2</div>
+                  <div className="streak-unit">week streak</div>
                 </div>
               </div>
-              <div className="streak-best">Best: <strong>21 days</strong></div>
+              <div className="streak-best">Best: <strong>2 weeks</strong></div>
             </div>
           </div>
 
@@ -1223,6 +1364,252 @@ function PlanScreen() {
 }
 
 // ──────────────────────────────────────────────
+// Workout Detail Screen
+// ──────────────────────────────────────────────
+
+const WORKOUTS = {
+  1: {
+    title: 'Easy Run/Walk',
+    duration: '15 min',
+    type: 'run',
+    week: 1,
+    day: 1,
+    effort: 'Easy — conversational pace',
+    description: "Your very first run! The goal is simple: move for 15 minutes. Run when you feel good, walk when you need to. No pressure.",
+    coachNote: "Don't worry about pace or distance today. Just get out the door and move. That's the win.",
+    structure: [
+      { label: '2 min', desc: 'Walk to warm up' },
+      { label: '10 min', desc: 'Run/walk — go by feel' },
+      { label: '3 min', desc: 'Walk to cool down' },
+    ],
+    tips: [
+      'Run slow enough to hold a conversation',
+      'Walk whenever you need — no shame',
+      "Don't check your pace — just enjoy",
+    ],
+  },
+  2: {
+    title: 'Walk/Run Intervals',
+    duration: '25 min',
+    type: 'run',
+    week: 2,
+    day: 3,
+    effort: 'Easy-moderate',
+    description: "Building on last week. We'll alternate between running and walking in structured intervals.",
+    coachNote: "You've got this! The intervals help build endurance without overwhelming your body.",
+    structure: [
+      { label: '3 min', desc: 'Walk to warm up' },
+      { label: '2 min', desc: 'Easy run' },
+      { label: '1 min', desc: 'Walk recovery' },
+      { label: '×5', desc: 'Repeat run/walk 5 times' },
+      { label: '2 min', desc: 'Walk to cool down' },
+    ],
+    tips: [
+      'Keep run pace conversational',
+      'Use walk intervals to fully recover',
+      'Focus on completing the time, not speed',
+    ],
+  },
+}
+
+function WorkoutDetailScreen() {
+  const navigate = useNavigate()
+  const workoutId = window.location.pathname.split('/').pop()
+  const workout = WORKOUTS[workoutId] || WORKOUTS[1]
+
+  return (
+    <div className="screen">
+      <div className="nav-header">
+        <button className="back-btn" onClick={() => navigate(-1)}><ChevronLeft /></button>
+        <div style={{ fontSize: 15, fontWeight: 600, color: 'var(--text)' }}>Today's Workout</div>
+        <div style={{ width: 36 }} />
+      </div>
+
+      {/* Workout header */}
+      <div className="workout-header stagger-1">
+        <div className="workout-header-badge">Week {workout.week} · Day {workout.day}</div>
+        <h2 style={{ marginTop: 8 }}>{workout.title}</h2>
+        <div className="workout-header-meta">
+          <span>{workout.duration}</span>
+          <span className="workout-header-dot">·</span>
+          <span>{workout.effort}</span>
+        </div>
+      </div>
+
+      {/* Coach note */}
+      <div className="coach-card mt-20 stagger-2">
+        <div className="flex items-center gap-10 mb-8">
+          <div className="avatar avatar-sm avatar-ring">
+            <img src={img(IMG.erin, 64)} alt="Erin" />
+          </div>
+          <span style={{ fontSize: 14, fontWeight: 600, color: 'var(--text)' }}>Coach Erin</span>
+        </div>
+        <p className="text-callout" style={{ fontStyle: 'italic' }}>
+          "{workout.coachNote}"
+        </p>
+      </div>
+
+      {/* Description */}
+      <div className="mt-20 stagger-3">
+        <p className="text-callout">{workout.description}</p>
+      </div>
+
+      {/* Structure */}
+      <div className="section-label mt-24 mb-12">Structure</div>
+      <div className="card stagger-4">
+        <div className="workout-structure">
+          {workout.structure.map((s, i) => (
+            <div key={i} className="workout-structure-item">
+              <div className="workout-structure-label">{s.label}</div>
+              <div className="workout-structure-desc">{s.desc}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Tips */}
+      <div className="section-label mt-24 mb-12">Tips</div>
+      <div className="card stagger-5">
+        <div className="workout-tips">
+          {workout.tips.map((tip, i) => (
+            <div key={i} className="workout-tip">
+              <span className="workout-tip-icon">💡</span>
+              <span>{tip}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Bad day option */}
+      <div className="card mt-16 stagger-6" style={{ background: 'var(--surface)', border: 'none', textAlign: 'center' }}>
+        <div style={{ fontSize: 20, marginBottom: 8 }}>😅</div>
+        <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--text)' }}>Not feeling it?</div>
+        <div className="text-footnote mt-4">Do a 10 min walk instead — it still counts.</div>
+        <button className="btn btn-secondary mt-12" style={{ fontSize: 13 }}>
+          Switch to Easy Option
+        </button>
+      </div>
+
+      <div className="flex-1" />
+
+      {/* Start button */}
+      <button className="btn btn-primary mt-24 stagger-7" onClick={() => navigate('/record')}>
+        Start Workout
+      </button>
+    </div>
+  )
+}
+
+// ──────────────────────────────────────────────
+// Record Screen (Strava-style pre-run)
+// ──────────────────────────────────────────────
+
+function RecordScreen() {
+  const navigate = useNavigate()
+  const [countdown, setCountdown] = useState(null)
+
+  const startRun = () => {
+    setCountdown(3)
+    const timer = setInterval(() => {
+      setCountdown(prev => {
+        if (prev <= 1) {
+          clearInterval(timer)
+          navigate('/live')
+          return null
+        }
+        return prev - 1
+      })
+    }, 1000)
+  }
+
+  return (
+    <div className="screen" style={{ background: 'var(--bg)', justifyContent: 'space-between' }}>
+      <div className="nav-header">
+        <button className="back-btn" onClick={() => navigate(-1)}><ChevronLeft /></button>
+        <div style={{ fontSize: 15, fontWeight: 600, color: 'var(--text)' }}>Record Run</div>
+        <div style={{ width: 36 }} />
+      </div>
+
+      {countdown !== null ? (
+        <div className="flex-1 flex items-center justify-center">
+          <div style={{ fontSize: 120, fontWeight: 700, color: 'var(--accent)' }}>{countdown}</div>
+        </div>
+      ) : (
+        <>
+          <div className="flex flex-col items-center justify-center flex-1">
+            {/* GPS status */}
+            <div className="flex items-center gap-8 mb-20">
+              <div style={{ width: 10, height: 10, borderRadius: '50%', background: 'var(--success)' }} />
+              <span className="text-footnote">GPS ready</span>
+            </div>
+
+            {/* Activity type selector */}
+            <div className="flex gap-12 mb-28">
+              {[
+                { id: 'run', icon: '🏃‍♀️', label: 'Run' },
+                { id: 'walk', icon: '🚶‍♀️', label: 'Walk' },
+              ].map(a => (
+                <button
+                  key={a.id}
+                  className="card"
+                  style={{
+                    padding: '16px 24px',
+                    border: a.id === 'run' ? '1.5px solid var(--accent)' : '1px solid var(--border)',
+                    background: a.id === 'run' ? 'var(--accent-soft)' : 'var(--surface)',
+                    cursor: 'pointer',
+                  }}
+                >
+                  <div className="text-center">
+                    <div style={{ fontSize: 28, marginBottom: 4 }}>{a.icon}</div>
+                    <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--text)' }}>{a.label}</div>
+                  </div>
+                </button>
+              ))}
+            </div>
+
+            {/* Big start button */}
+            <button
+              onClick={startRun}
+              style={{
+                width: 140,
+                height: 140,
+                borderRadius: '50%',
+                background: 'var(--accent)',
+                border: 'none',
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                boxShadow: '0 8px 32px rgba(210, 55, 111, 0.35)',
+                transition: 'transform 0.2s',
+              }}
+            >
+              <span style={{ fontSize: 18, fontWeight: 700, color: 'white', textTransform: 'uppercase', letterSpacing: 1 }}>
+                Start
+              </span>
+            </button>
+          </div>
+
+          {/* Today's planned workout hint */}
+          <div className="card" style={{ marginBottom: 24 }}>
+            <div className="flex items-center gap-12">
+              <span style={{ fontSize: 24 }}>📋</span>
+              <div className="flex-1">
+                <div style={{ fontSize: 13, color: 'var(--text-secondary)' }}>Today's workout</div>
+                <div style={{ fontSize: 15, fontWeight: 600, color: 'var(--text)', marginTop: 2 }}>Walk/Run · 25 min</div>
+              </div>
+              <svg width="7" height="12" viewBox="0 0 7 12" fill="none">
+                <path d="M1 1l5 5-5 5" stroke="var(--text-tertiary)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            </div>
+          </div>
+        </>
+      )}
+    </div>
+  )
+}
+
+// ──────────────────────────────────────────────
 // Team Screen (formerly Community)
 // ──────────────────────────────────────────────
 
@@ -1234,66 +1621,249 @@ const SQUAD_MEMBERS = [
   { id: 5, name: 'Naomi', img: IMG.matt, runs: 2 },
 ]
 
+const TEAM_STATS = {
+  totalMembers: 847,
+  totalKm: 12847,
+  runsThisWeek: 1243,
+  weeksTogether: 14,
+}
+
+const FEED_POSTS = [
+  {
+    id: 1, name: 'You', avatar: IMG.taylor, you: true,
+    badge: 'completed a run',
+    stats: [{ value: '28 min', label: 'Time' }, { value: '3.5 km', label: 'Distance' }, { value: '8:00', label: '/km' }],
+    text: 'Tuesday morning run before work. Getting faster!',
+    time: '12 min ago', cheers: 4, comments: 1,
+  },
+  {
+    id: 2, name: 'Ava', avatar: IMG.katie,
+    badge: 'new PR!', badgeStyle: { background: '#FFF3CD', color: '#856404' },
+    stats: [{ value: '22 min', label: 'Time' }, { value: '3.2 km', label: 'Distance' }, { value: '6:52', label: '/km' }],
+    pr: 'New 3K personal best — 6:52/km!',
+    text: 'Cannot believe I broke 7 min/km!! All those intervals paid off 😭',
+    image: 'https://images.unsplash.com/photo-1571008887538-b36bb32f4571?w=600&h=400&fit=crop',
+    time: '34 min ago', cheers: 31, comments: 8,
+  },
+  {
+    id: 3, name: 'Emma', avatar: IMG.megan,
+    badge: 'completed a run',
+    stats: [{ value: '35 min', label: 'Time' }, { value: '4.1 km', label: 'Distance' }, { value: '8:32', label: '/km' }],
+    text: 'Rainy and cold but I still went. No excuses today.',
+    image: 'https://images.unsplash.com/photo-1534088568595-a066f410bcda?w=600&h=400&fit=crop',
+    time: '1 hr ago', cheers: 18, comments: 5,
+  },
+  {
+    id: 4, name: 'Naomi', avatar: IMG.matt,
+    badge: '10 min walk', badgeStyle: { background: 'var(--accent-soft)', color: 'var(--text)' },
+    text: 'Kids were sick, did what I could. Still counts.',
+    time: '2 hr ago', cheers: 42, comments: 12,
+  },
+  {
+    id: 5, name: 'Mia', avatar: IMG.brianna,
+    badge: 'milestone', badgeStyle: { background: '#D4EDDA', color: '#155724' },
+    milestone: '🔥 2 week streak — 6 runs in a row!',
+    text: 'Two weeks without missing a single session. Never thought I could do this.',
+    time: '3 hr ago', cheers: 56, comments: 14,
+  },
+  {
+    id: 6, name: 'Coach Erin', avatar: IMG.erin,
+    badge: 'coach note', badgeStyle: { background: 'var(--accent-soft)', color: 'var(--accent)' },
+    text: 'So proud of everyone this week! 32 runs already and it\'s only Wednesday. Remember: rest days are training days too. Take them without guilt.',
+    time: '4 hr ago', cheers: 89, comments: 6,
+  },
+  {
+    id: 7, name: 'You', avatar: IMG.taylor, you: true,
+    badge: 'completed a run',
+    stats: [{ value: '20 min', label: 'Time' }, { value: '2.1 km', label: 'Distance' }, { value: '9:31', label: '/km' }],
+    text: 'Rough day at work but dragged myself out. Glad I did.',
+    time: 'Yesterday', cheers: 15, comments: 3,
+  },
+  {
+    id: 8, name: 'Lily', avatar: IMG.chris,
+    badge: 'first run!', badgeStyle: { background: '#D4EDDA', color: '#155724' },
+    stats: [{ value: '15 min', label: 'Time' }, { value: '1.2 km', label: 'Distance' }, { value: '12:30', label: '/km' }],
+    text: 'I actually did it. My first ever run. Walked most of it but who cares 😅',
+    time: 'Yesterday', cheers: 97, comments: 22,
+  },
+]
+
 function TeamScreen() {
   const navigate = useNavigate()
-  const [tab, setTab] = useState('squad')
+
+  const [tab, setTab] = useState('team')
 
   return (
     <div className="screen screen-padded-bottom">
-      <div className="flex items-center justify-between mb-16">
-        <div>
-          <h2>Your Team</h2>
-          <div className="text-footnote mt-4">First Mile</div>
-        </div>
-        <div className="avatar avatar-ring">
-          <img src={img(IMG.erin, 80)} alt="Coach Erin" />
-        </div>
-      </div>
-
       {/* Sub-tabs */}
-      <div className="home-tabs mb-16">
-        <button className={`home-tab ${tab === 'squad' ? 'active' : ''}`} onClick={() => setTab('squad')}>Your Squad</button>
-        <button className={`home-tab ${tab === 'feed' ? 'active' : ''}`} onClick={() => setTab('feed')}>Run Feed</button>
+      <div className="team-tabs">
+        <button className={`team-tab ${tab === 'team' ? 'active' : ''}`} onClick={() => setTab('team')}>Your Team</button>
+        <button className={`team-tab ${tab === 'squad' ? 'active' : ''}`} onClick={() => setTab('squad')}>Your Squad</button>
       </div>
 
-      {tab === 'squad' ? (
-        <div className="flex flex-col gap-16">
-          {/* Live/Upcoming Team Event */}
-          <div className="card stagger-1" style={{ background: 'linear-gradient(135deg, var(--surface) 0%, var(--card) 100%)', border: '1px solid var(--accent-medium)' }}>
-            <div className="flex items-center gap-8 mb-8">
-              <span className="live-badge">
-                <span className="live-dot" />
-                UPCOMING
-              </span>
-              <span className="text-footnote" style={{ fontWeight: 600 }}>Saturday 7:00 AM</span>
+      {tab === 'team' ? (
+        <>
+          {/* Team identity header */}
+          <div className="flex items-center gap-14 mb-12">
+            <div className="avatar avatar-lg avatar-ring">
+              <img src={img(IMG.erin, 120)} alt="Coach Erin" />
             </div>
-            <div style={{ fontSize: 17, fontWeight: 650, color: 'var(--text)' }}>Team Run — 2km Together</div>
-            <div className="text-footnote mt-6">Run at the same time as your squad. Share your progress live.</div>
-            
-            <div className="flex items-center gap-8 mt-12">
-              <div className="squad-going">
-                {SQUAD_MEMBERS.slice(0, 3).map((m, i) => (
-                  <div key={m.id} className="squad-going-avatar" style={{ marginLeft: i > 0 ? -8 : 0 }}>
-                    <img src={img(m.img, 48)} alt={m.name} />
-                  </div>
-                ))}
-              </div>
-              <div className="text-footnote">4 of 5 squad members going</div>
+            <div className="flex-1">
+              <h2>First Mile</h2>
+              <div className="text-footnote mt-4">Coached by Erin Callahan · {TEAM_STATS.totalMembers} women</div>
             </div>
+          </div>
+          <p className="text-callout" style={{ marginBottom: 20 }}>
+            Everyone following Coach Erin's program. Team-wide challenges, activity feed, and on-demand workouts.
+          </p>
 
-            <div className="flex gap-10 mt-16">
-              <button className="btn btn-primary" style={{ flex: 1 }}>I'm in</button>
-              <button className="btn btn-secondary" style={{ flex: 1 }}>Maybe</button>
+          <div className="team-stats-row stagger-1">
+            <div className="team-stat-pill">
+              <span style={{ fontSize: 14, fontWeight: 600, color: 'var(--text)' }}>{TEAM_STATS.totalMembers}</span>
+              <span className="text-caption">members</span>
+            </div>
+            <div className="team-stat-pill">
+              <span style={{ fontSize: 14, fontWeight: 600, color: 'var(--text)' }}>{TEAM_STATS.totalKm.toLocaleString()}</span>
+              <span className="text-caption">km run</span>
+            </div>
+            <div className="team-stat-pill">
+              <span style={{ fontSize: 14, fontWeight: 600, color: 'var(--text)' }}>89%</span>
+              <span className="text-caption">show-up</span>
             </div>
           </div>
 
-          {/* Squad card */}
-          <div className="card stagger-2">
-            <div className="flex items-center justify-between mb-12">
-              <div style={{ fontSize: 14, fontWeight: 650, color: 'var(--text)' }}>Your Squad</div>
-              <div className="text-footnote">5 women · Week 2</div>
+          {/* Live Run */}
+          <div className="live-card mt-20 stagger-1" onClick={() => navigate('/live')}>
+            <div className="flex items-center gap-8 mb-8">
+              <span className="live-badge"><span className="live-dot" /> LIVE</span>
+              <span className="text-caption" style={{ fontWeight: 600 }}>Saturday 7:00 AM</span>
             </div>
-            
+            <div style={{ fontSize: 16, fontWeight: 600, color: 'var(--text)' }}>Team Run — 2km Together</div>
+            <div className="text-footnote mt-4">Run with the whole team. Your coach leads, everyone goes at their own pace.</div>
+            <div className="flex items-center justify-between mt-12">
+              <div className="flex items-center gap-8">
+                <div className="flex" style={{ marginRight: 2 }}>
+                  {[IMG.katie, IMG.brianna, IMG.megan].map((src, i) => (
+                    <div key={i} className="avatar avatar-sm" style={{ width: 22, height: 22, marginLeft: i > 0 ? -6 : 0, border: '2px solid var(--card)' }}>
+                      <img src={img(src, 44)} alt="" />
+                    </div>
+                  ))}
+                </div>
+                <span className="text-footnote">52 going</span>
+              </div>
+              <button className="rsvp-btn" onClick={e => e.stopPropagation()}>
+                <svg width="12" height="12" viewBox="0 0 14 14" fill="none">
+                  <path d="M2 7l3.5 3.5L12 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+                I'm in
+              </button>
+            </div>
+          </div>
+
+          {/* Team Challenge */}
+          <div className="section-label mt-24 mb-12">Team Challenge</div>
+          <div className="card stagger-1">
+            <div className="flex items-center justify-between mb-6">
+              <div style={{ fontSize: 15, fontWeight: 600, color: 'var(--text)' }}>50 team runs this week</div>
+              <div className="text-footnote">3 days left</div>
+            </div>
+            <div className="text-footnote" style={{ marginBottom: 14 }}>
+              Every run by any team member counts toward the weekly goal.
+            </div>
+            <div className="progress-track" style={{ height: 6 }}>
+              <div className="progress-fill" style={{ width: '64%' }} />
+            </div>
+            <div className="flex items-center justify-between mt-10">
+              <div className="flex items-center gap-6">
+                <div className="flex" style={{ marginRight: 4 }}>
+                  {[IMG.katie, IMG.brianna, IMG.megan].map((src, i) => (
+                    <div key={i} className="avatar avatar-sm" style={{ width: 24, height: 24, marginLeft: i > 0 ? -6 : 0, border: '2px solid var(--card)' }}>
+                      <img src={img(src, 48)} alt="" />
+                    </div>
+                  ))}
+                </div>
+                <span className="text-footnote">12 members contributed</span>
+              </div>
+              <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--accent)' }}>You: 2 runs</div>
+            </div>
+          </div>
+
+          {/* Team Activity */}
+          <div className="section-label mt-24 mb-4">Activity</div>
+          <p className="text-footnote" style={{ marginBottom: 12 }}>What your teammates have been up to.</p>
+
+          <div className="flex flex-col gap-10 stagger-2">
+            {FEED_POSTS.map(post => (
+              <div key={post.id} className="activity-card">
+                <div className="activity-header">
+                  <div className="avatar">
+                    <img src={img(post.avatar, 80)} alt={post.name} />
+                  </div>
+                  <div className="activity-content">
+                    <div className="flex items-center gap-8">
+                      <div className="activity-name">{post.you ? 'You' : post.name}</div>
+                      <span className="run-badge" style={post.badgeStyle || {}}>{post.badge}</span>
+                    </div>
+
+                    {post.stats && (
+                      <div className="run-stats-card">
+                        {post.stats.map((s, i) => (
+                          <div key={i} className="run-stat">
+                            <div className="run-stat-value">{s.value}</div>
+                            <div className="run-stat-label">{s.label}</div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
+                    {post.image && (
+                      <div className="feed-image mt-10">
+                        <img src={post.image} alt="" />
+                      </div>
+                    )}
+
+                    {post.pr && (
+                      <div className="feed-pr mt-10">
+                        <span className="feed-pr-icon">🏅</span>
+                        <span className="feed-pr-text">{post.pr}</span>
+                      </div>
+                    )}
+
+                    {post.milestone && (
+                      <div className="feed-milestone mt-10">
+                        <span>{post.milestone}</span>
+                      </div>
+                    )}
+
+                    <div className="activity-text mt-8">{post.text}</div>
+                    <div className="activity-time">{post.time}</div>
+                    <div className="activity-actions">
+                      <button className="activity-action-btn"><span>👏</span> {post.cheers || 0}</button>
+                      <button className="activity-action-btn"><span>💬</span> {post.comments || 0}</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+        </>
+      ) : (
+        <>
+          {/* Squad identity header — mirrors team header layout */}
+          <div className="flex items-center gap-14 mb-12">
+            <div className="squad-icon-lg">👯‍♀️</div>
+            <div className="flex-1">
+              <h2>Your Squad</h2>
+              <div className="text-footnote mt-4">5 women · matched by level</div>
+            </div>
+          </div>
+          <p className="text-callout" style={{ marginBottom: 20 }}>
+            Your small accountability group within the team. Chat, share runs, and keep each other going.
+          </p>
+
+          {/* Squad members */}
+          <div className="card stagger-1">
             <div className="squad-avatars">
               {SQUAD_MEMBERS.map(m => (
                 <div key={m.id} className="squad-member">
@@ -1317,186 +1887,86 @@ function TeamScreen() {
             </div>
           </div>
 
-          {/* Squad chat preview */}
-          <div className="card stagger-3" onClick={() => navigate('/chat')} style={{ cursor: 'pointer' }}>
-            <div className="flex items-center justify-between mb-12">
-              <div style={{ fontSize: 14, fontWeight: 650, color: 'var(--text)' }}>Squad Chat</div>
+          {/* Squad Chat */}
+          <div className="section-label mt-24 mb-12">Squad Chat</div>
+          <div className="card stagger-2" onClick={() => navigate('/chat')} style={{ cursor: 'pointer' }}>
+            <div className="flex items-center justify-between mb-10">
+              <div className="text-footnote">Recent messages</div>
               <div className="unread-badge">3 new</div>
             </div>
-            
             <div className="chat-preview">
               <div className="chat-preview-msg">
-                <span className="chat-preview-name">Ava:</span> Just finished my run! 🏃‍♀️
+                <span className="chat-preview-name">Ava:</span> Just finished my run!
               </div>
               <div className="chat-preview-msg">
                 <span className="chat-preview-name">Emma:</span> Amazing!! I'm going out in 10
               </div>
               <div className="chat-preview-msg">
-                <span className="chat-preview-name">Mia:</span> You got this 💚
+                <span className="chat-preview-name">Mia:</span> You got this
               </div>
             </div>
+            <div className="text-footnote mt-12" style={{ color: 'var(--accent)' }}>Open chat</div>
+          </div>
 
-            <div className="flex items-center justify-between mt-12">
-              <div className="text-footnote" style={{ color: 'var(--text-tertiary)' }}>Tap to open chat</div>
-              <svg width="7" height="12" viewBox="0 0 7 12" fill="none">
-                <path d="M1 1l5 5-5 5" stroke="var(--text-tertiary)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
+          {/* Squad Activity */}
+          <div className="section-label mt-24 mb-12">Squad Activity</div>
+          <div className="flex flex-col gap-10 stagger-3">
+            <div className="activity-card">
+              <div className="activity-header">
+                <div className="avatar">
+                  <img src={img(IMG.katie, 80)} alt="Ava" />
+                </div>
+                <div className="activity-content">
+                  <div className="flex items-center gap-8">
+                    <div className="activity-name">Ava</div>
+                    <span className="run-badge">completed a run</span>
+                  </div>
+                  <div className="activity-text mt-6">Morning run done! Felt good today.</div>
+                  <div className="activity-time">5 min ago</div>
+                  <div className="activity-actions">
+                    <button className="activity-action-btn"><span>👏</span> 8</button>
+                    <button className="activity-action-btn"><span>💬</span> 2</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="activity-card">
+              <div className="activity-header">
+                <div className="avatar">
+                  <img src={img(IMG.brianna, 80)} alt="Emma" />
+                </div>
+                <div className="activity-content">
+                  <div className="flex items-center gap-8">
+                    <div className="activity-name">Emma</div>
+                    <span className="run-badge" style={{ background: 'var(--accent-soft)', color: 'var(--text)' }}>3 day streak</span>
+                  </div>
+                  <div className="activity-text mt-6">Three in a row! Slow but steady.</div>
+                  <div className="activity-time">1 hr ago</div>
+                  <div className="activity-actions">
+                    <button className="activity-action-btn"><span>👏</span> 5</button>
+                    <button className="activity-action-btn"><span>💬</span> 1</button>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
-          {/* Invite friends */}
-          <div className="card stagger-4" style={{ background: 'var(--accent-soft)', border: '1px solid var(--accent-medium)' }}>
-            <div className="flex items-center gap-12">
-              <div style={{ fontSize: 28 }}>👋</div>
-              <div className="flex-1">
-                <div style={{ fontSize: 14, fontWeight: 650, color: 'var(--text)' }}>Invite a friend</div>
-                <div className="text-footnote mt-2">Running is better with friends. Add someone to your squad.</div>
-              </div>
-            </div>
-            <button className="btn btn-primary mt-12">Send Invite</button>
-          </div>
-
-          {/* Coach message */}
-          <div className="coach-card stagger-5">
-            <div className="flex items-center gap-10 mb-8">
-              <div className="avatar avatar-sm avatar-ring">
-                <img src={img(IMG.erin, 64)} alt="Coach Erin" />
-              </div>
-              <span style={{ fontSize: 14, fontWeight: 600, color: 'var(--text)' }}>Coach Erin</span>
-            </div>
-            <p className="text-callout" style={{ fontStyle: 'italic' }}>
-              "Your squad is here to support you. Share your runs, cheer each other on, and remember: showing up is what matters."
+          {/* Invite a friend */}
+          <div className="section-label mt-24 mb-12">Invite a Friend</div>
+          <div className="card stagger-4 referral-card">
+            <div style={{ fontSize: 28, marginBottom: 10 }}>🎁</div>
+            <div style={{ fontSize: 15, fontWeight: 600, color: 'var(--text)', marginBottom: 6 }}>Run with a friend</div>
+            <p className="text-footnote" style={{ lineHeight: 1.5, marginBottom: 16 }}>
+              Invite a friend to join your squad. You'll both get a free extra week when they sign up.
             </p>
+            <button className="btn btn-primary" style={{ width: '100%' }}>
+              Share Invite Link
+            </button>
+            <button className="btn btn-ghost mt-6" style={{ width: '100%', fontSize: 13 }}>
+              Copy link
+            </button>
           </div>
-        </div>
-      ) : (
-        <div className="flex flex-col gap-10">
-          {/* Run completion posts - auto-shared */}
-          <div className="activity-card stagger-1">
-            <div className="activity-header">
-              <div className="avatar">
-                <img src={img(IMG.katie, 80)} alt="Ava" />
-              </div>
-              <div className="activity-content">
-                <div className="flex items-center gap-8">
-                  <div className="activity-name">Ava</div>
-                  <span className="run-badge">completed a run</span>
-                </div>
-                <div className="run-stats-card">
-                  <div className="run-stat">
-                    <div className="run-stat-value">25 min</div>
-                    <div className="run-stat-label">Time</div>
-                  </div>
-                  <div className="run-stat">
-                    <div className="run-stat-value">3.2 km</div>
-                    <div className="run-stat-label">Distance</div>
-                  </div>
-                  <div className="run-stat">
-                    <div className="run-stat-value">7:48</div>
-                    <div className="run-stat-label">/km</div>
-                  </div>
-                </div>
-                <div className="activity-text mt-8">Morning run done! Felt good today.</div>
-                <div className="activity-time">5 min ago</div>
-                <div className="reaction-row">
-                  <button className="reaction">💚 12</button>
-                  <button className="reaction">🔥 4</button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="activity-card stagger-2">
-            <div className="activity-header">
-              <div className="avatar">
-                <img src={img(IMG.brianna, 80)} alt="Mia" />
-              </div>
-              <div className="activity-content">
-                <div className="flex items-center gap-8">
-                  <div className="activity-name">Mia</div>
-                  <span className="run-badge">completed a run</span>
-                </div>
-                <div className="run-stats-card">
-                  <div className="run-stat">
-                    <div className="run-stat-value">20 min</div>
-                    <div className="run-stat-label">Time</div>
-                  </div>
-                  <div className="run-stat">
-                    <div className="run-stat-value">2.1 km</div>
-                    <div className="run-stat-label">Distance</div>
-                  </div>
-                  <div className="run-stat">
-                    <div className="run-stat-value">9:31</div>
-                    <div className="run-stat-label">/km</div>
-                  </div>
-                </div>
-                <div className="activity-text mt-8">Short one today but I showed up!</div>
-                <div className="activity-time">32 min ago</div>
-                <div className="reaction-row">
-                  <button className="reaction">💚 8</button>
-                  <button className="reaction">👏 3</button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="activity-card stagger-3">
-            <div className="activity-header">
-              <div className="avatar">
-                <img src={img(IMG.megan, 80)} alt="Emma" />
-              </div>
-              <div className="activity-content">
-                <div className="flex items-center gap-8">
-                  <div className="activity-name">Emma</div>
-                  <span className="run-badge">completed a run</span>
-                </div>
-                <div className="run-stats-card">
-                  <div className="run-stat">
-                    <div className="run-stat-value">35 min</div>
-                    <div className="run-stat-label">Time</div>
-                  </div>
-                  <div className="run-stat">
-                    <div className="run-stat-value">4.5 km</div>
-                    <div className="run-stat-label">Distance</div>
-                  </div>
-                  <div className="run-stat">
-                    <div className="run-stat-value">7:47</div>
-                    <div className="run-stat-label">/km</div>
-                  </div>
-                </div>
-                <div className="activity-text mt-8">Long run done! Week 2 in the bag 🎉</div>
-                <div className="post-image mt-8">
-                  <img src={img(IMG.hero, 400)} alt="Run route" />
-                </div>
-                <div className="activity-time">1 hr ago</div>
-                <div className="reaction-row">
-                  <button className="reaction">💚 24</button>
-                  <button className="reaction">🔥 9</button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="activity-card stagger-4">
-            <div className="activity-header">
-              <div className="avatar">
-                <img src={img(IMG.taylor, 80)} alt="Naomi" />
-              </div>
-              <div className="activity-content">
-                <div className="flex items-center gap-8">
-                  <div className="activity-name">Naomi</div>
-                  <span className="run-badge" style={{ background: 'var(--accent-soft)', color: 'var(--text)' }}>10 min walk</span>
-                </div>
-                <div className="activity-text mt-8">Kids were sick, did what I could. Still counts.</div>
-                <div className="activity-time">2 hr ago</div>
-                <div className="reaction-row">
-                  <button className="reaction">💚 31</button>
-                  <button className="reaction">👏 12</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+        </>
       )}
 
       <TabBar active="team" />
@@ -1709,6 +2179,173 @@ function LiveRunScreen() {
 }
 
 // ──────────────────────────────────────────────
+// Profile Screen
+// ──────────────────────────────────────────────
+
+function ProfileScreen() {
+  const navigate = useNavigate()
+
+  return (
+    <div className="screen">
+      <div className="nav-header">
+        <button className="back-btn" onClick={() => navigate(-1)}><ChevronLeft /></button>
+        <div style={{ fontSize: 15, fontWeight: 600, color: 'var(--text)' }}>Profile</div>
+        <div style={{ width: 36 }} />
+      </div>
+
+      {/* User info */}
+      <div className="flex flex-col items-center mt-8 stagger-1">
+        <div className="avatar" style={{ width: 80, height: 80 }}>
+          <img src={img(IMG.taylor, 160)} alt="You" />
+        </div>
+        <div style={{ fontSize: 20, fontWeight: 600, color: 'var(--text)', marginTop: 12 }}>Sarah Mitchell</div>
+        <div className="text-footnote mt-2">Member since Feb 2026</div>
+      </div>
+
+      {/* Stats summary */}
+      <div className="summary-stats mt-24 stagger-2">
+        <div className="summary-stat">
+          <div className="summary-stat-value">9</div>
+          <div className="summary-stat-label">Runs</div>
+        </div>
+        <div className="summary-stat">
+          <div className="summary-stat-value">18.4</div>
+          <div className="summary-stat-label">km</div>
+        </div>
+        <div className="summary-stat">
+          <div className="summary-stat-value">2</div>
+          <div className="summary-stat-label">Weeks</div>
+        </div>
+      </div>
+
+      {/* Subscription */}
+      <div className="card mt-24 stagger-3">
+        <div className="flex items-center justify-between">
+          <div>
+            <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--text)' }}>Subscription</div>
+            <div className="text-footnote mt-2">Femrun Pro · Monthly</div>
+          </div>
+          <div className="flex items-center gap-6">
+            <span style={{ fontSize: 13, color: 'var(--success)', fontWeight: 600 }}>Active</span>
+            <svg width="7" height="12" viewBox="0 0 7 12" fill="none">
+              <path d="M1 1l5 5-5 5" stroke="var(--text-tertiary)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      {/* Connected devices */}
+      <div className="section-label mt-24 mb-12">Connected</div>
+      <div className="card stagger-4">
+        <div className="flex flex-col gap-16">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-12">
+              <span style={{ fontSize: 22 }}>❤️</span>
+              <div>
+                <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--text)' }}>Apple Health</div>
+                <div className="text-footnote mt-1">Syncing runs & heart rate</div>
+              </div>
+            </div>
+            <span style={{ fontSize: 13, color: 'var(--success)', fontWeight: 600 }}>Connected</span>
+          </div>
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-12">
+              <span style={{ fontSize: 22 }}>⌚</span>
+              <div>
+                <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--text)' }}>Apple Watch</div>
+                <div className="text-footnote mt-1">Series 8</div>
+              </div>
+            </div>
+            <span style={{ fontSize: 13, color: 'var(--success)', fontWeight: 600 }}>Connected</span>
+          </div>
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-12">
+              <span style={{ fontSize: 22 }}>🟠</span>
+              <div>
+                <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--text)' }}>Strava</div>
+                <div className="text-footnote mt-1">Auto-share runs</div>
+              </div>
+            </div>
+            <span style={{ fontSize: 13, color: 'var(--accent)', fontWeight: 600 }}>Connect</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Settings list */}
+      <div className="section-label mt-24 mb-12">Settings</div>
+      <div className="card stagger-5">
+        <div className="flex flex-col">
+          {[
+            { icon: '🔔', label: 'Notifications', value: 'On' },
+            { icon: '🎯', label: 'Goals', value: '5K' },
+            { icon: '📏', label: 'Units', value: 'Metric' },
+            { icon: '🌙', label: 'Appearance', value: 'Light' },
+          ].map((item, i) => (
+            <div key={item.label} className="settings-row" style={{ borderTop: i > 0 ? '1px solid var(--divider)' : 'none' }}>
+              <div className="flex items-center gap-12">
+                <span style={{ fontSize: 18 }}>{item.icon}</span>
+                <span style={{ fontSize: 14, color: 'var(--text)' }}>{item.label}</span>
+              </div>
+              <div className="flex items-center gap-6">
+                <span style={{ fontSize: 13, color: 'var(--text-secondary)' }}>{item.value}</span>
+                <svg width="7" height="12" viewBox="0 0 7 12" fill="none">
+                  <path d="M1 1l5 5-5 5" stroke="var(--text-tertiary)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Coach */}
+      <div className="section-label mt-24 mb-12">Your Coach</div>
+      <div className="card stagger-6" style={{ cursor: 'pointer' }}>
+        <div className="flex items-center gap-12">
+          <div className="avatar avatar-ring">
+            <img src={img(IMG.erin, 80)} alt="Coach Erin" />
+          </div>
+          <div className="flex-1">
+            <div style={{ fontSize: 15, fontWeight: 600, color: 'var(--text)' }}>Erin Callahan</div>
+            <div className="text-footnote mt-2">Running Coach · First Mile</div>
+          </div>
+          <svg width="7" height="12" viewBox="0 0 7 12" fill="none">
+            <path d="M1 1l5 5-5 5" stroke="var(--text-tertiary)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+          </svg>
+        </div>
+      </div>
+
+      {/* Support & legal */}
+      <div className="section-label mt-24 mb-12">Support</div>
+      <div className="card stagger-7">
+        <div className="flex flex-col">
+          {[
+            { icon: '💬', label: 'Help & FAQ' },
+            { icon: '📧', label: 'Contact Support' },
+            { icon: '📜', label: 'Terms & Privacy' },
+          ].map((item, i) => (
+            <div key={item.label} className="settings-row" style={{ borderTop: i > 0 ? '1px solid var(--divider)' : 'none' }}>
+              <div className="flex items-center gap-12">
+                <span style={{ fontSize: 18 }}>{item.icon}</span>
+                <span style={{ fontSize: 14, color: 'var(--text)' }}>{item.label}</span>
+              </div>
+              <svg width="7" height="12" viewBox="0 0 7 12" fill="none">
+                <path d="M1 1l5 5-5 5" stroke="var(--text-tertiary)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <button className="btn btn-ghost mt-24" style={{ color: 'var(--live)' }}>
+        Sign Out
+      </button>
+
+      <div style={{ height: 40 }} />
+    </div>
+  )
+}
+
+// ──────────────────────────────────────────────
 // Tab Bar (3 tabs: Home, Plan, Team)
 // ──────────────────────────────────────────────
 
@@ -1724,6 +2361,10 @@ function TabBar({ active }) {
       icon: <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2" /><path d="M8 2v2M16 2v2M4 9h16" /><circle cx="9" cy="13" r="1" fill="currentColor" stroke="none" /><circle cx="15" cy="13" r="1" fill="currentColor" stroke="none" /><circle cx="9" cy="17" r="1" fill="currentColor" stroke="none" /></svg>
     },
     {
+      id: 'record', label: 'Record', path: '/record',
+      icon: <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /></svg>
+    },
+    {
       id: 'team', label: 'Team', path: '/team',
       icon: <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" /></svg>
     },
@@ -1732,11 +2373,67 @@ function TabBar({ active }) {
   return (
     <div className="tab-bar">
       {tabs.map(t => (
-        <button key={t.id} className={`tab-item ${active === t.id ? 'active' : ''}`} onClick={() => navigate(t.path)}>
+        <button key={t.id} className={`tab-item ${active === t.id ? 'active' : ''}${t.id === 'record' ? ' tab-record' : ''}`} onClick={() => navigate(t.path)}>
           {t.icon}
           <span className="tab-label">{t.label}</span>
         </button>
       ))}
+    </div>
+  )
+}
+
+// ──────────────────────────────────────────────
+// Squad Chat
+// ──────────────────────────────────────────────
+
+const CHAT_MESSAGES = [
+  { id: 1, name: 'Ava', img: IMG.katie, text: 'Just finished my run! 3km in 22 min 🎉', time: '9:42 AM', you: false },
+  { id: 2, name: 'Emma', img: IMG.brianna, text: 'Amazing!! I\'m heading out in 10 min', time: '9:44 AM', you: false },
+  { id: 3, name: 'You', text: 'Let\'s gooo! I did mine this morning too', time: '9:45 AM', you: true },
+  { id: 4, name: 'Mia', img: IMG.megan, text: 'You guys are so motivating. Doing mine after work 💪', time: '10:12 AM', you: false },
+  { id: 5, name: 'Coach Erin', img: IMG.erin, text: 'Love seeing this energy! Remember to stretch after.', time: '10:30 AM', you: false },
+  { id: 6, name: 'You', text: 'Thanks coach! Feeling great this week', time: '10:32 AM', you: true },
+]
+
+function SquadChatScreen() {
+  const navigate = useNavigate()
+
+  return (
+    <div className="screen" style={{ display: 'flex', flexDirection: 'column' }}>
+      <div className="nav-header">
+        <button className="back-btn" onClick={() => navigate(-1)}><ChevronLeft /></button>
+        <h3>Squad Chat</h3>
+        <div style={{ width: 36 }} />
+      </div>
+
+      <div className="chat-messages">
+        {CHAT_MESSAGES.map(m => (
+          <div key={m.id} className={`chat-bubble-row ${m.you ? 'chat-you' : 'chat-other'}`}>
+            {!m.you && (
+              <div className="avatar avatar-sm" style={{ width: 28, height: 28, flexShrink: 0 }}>
+                <img src={img(m.img, 56)} alt={m.name} />
+              </div>
+            )}
+            <div>
+              {!m.you && <div className="chat-bubble-name">{m.name}</div>}
+              <div className={`chat-bubble ${m.you ? 'chat-bubble-you' : 'chat-bubble-other'}`}>
+                {m.text}
+              </div>
+              <div className="chat-bubble-time">{m.time}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="chat-input-bar">
+        <input type="text" className="chat-input" placeholder="Message your squad..." />
+        <button className="chat-send-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M22 2L11 13" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+            <path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+          </svg>
+        </button>
+      </div>
     </div>
   )
 }
@@ -1766,6 +2463,10 @@ function App() {
           <Route path="/team" element={<TeamScreen />} />
           <Route path="/checkin" element={<CheckInScreen />} />
           <Route path="/live" element={<LiveRunScreen />} />
+          <Route path="/record" element={<RecordScreen />} />
+          <Route path="/profile" element={<ProfileScreen />} />
+          <Route path="/workout/:id" element={<WorkoutDetailScreen />} />
+          <Route path="/chat" element={<SquadChatScreen />} />
         </Routes>
       </Phone>
     </BrowserRouter>
